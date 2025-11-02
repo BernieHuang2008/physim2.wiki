@@ -16,6 +16,8 @@
 # 例子：用“场”模拟物理场
 模拟物理中的场，其实很简单，只需要将物理公式原封不动地写上来就行了。（本来嘛，物理公式其实就是根据物体的状态信息，计算出受力。）
 
+不过，大多数物理公式只给出了力的大小的计算公式。为了数学上的严谨性，请务必保证FF的结果是一个**由二维向量表示的力**。
+
 * 注：后文中，TARGET下标（eg. $X_{TARGET}$）表示目标物体的属性。
 ### 重力场：
 物理公式：
@@ -27,7 +29,7 @@ $$
 场函数：
 
 $$
-FF_G = g * mass_{TARGET}
+\vec{F} = FF_G = g * mass_{TARGET} * (-\hat{y})
 $$
 
 ### 引力场：
@@ -40,20 +42,20 @@ $$
 场函数（物体A对任意物体的引力）：
 
 $$
-FF_F = G * mass_{A} * mass_{TARGET} / r^2
+\vec{F} = FF_F = G * mass_{A} * mass_{TARGET} / r^2 * (pos_A - pos_{TARGET})
 $$
 
-## 电场
+### 静电场
 物理公式：
 
 $$
-F = E \cdot q
+F = k \cdot \frac{Qq}{r^2}
 $$
 
-场函数：
+场函数：（A对TARGET的静电力）
 
 $$
-FF_E = E * q_{TARGET}
+\vec{F} = FF_E = k * q_{A} * q_{TARGET} / (pos_{A} - pos_{TARGET})^2 * (q_A *q_{TARGET}/abs(q_A *q_{TARGET}) * (pos_{TARGET} - pos_{A}))
 $$
 
 # 例子：用“场”模拟相互作用力
